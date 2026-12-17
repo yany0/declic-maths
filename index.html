@@ -525,14 +525,34 @@
         <div class="font-hand" style="font-size:24px; color:var(--pen);">Diagnostic étape par étape</div>
         <h1 class="font-display" style="font-size:32px; margin:4px 0 16px;">Correction de brouillon</h1>
         <div class="card" style="display:grid; gap:14px;">
-          <label style="font-size:13px; font-weight:600;">Recopie les lignes de ton brouillon :
+          <div style="background:var(--muted); border:1px dashed var(--border); border-radius:14px; padding:14px; display:grid; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong style="font-size:14px;">Photo ou image du brouillon</strong>
+                <div style="font-size:12px; color:var(--muted-ink);">Prends une photo avec ton téléphone ou choisis une image, puis vérifie ou complète les lignes ci-dessous.</div>
+              </div>
+              <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+                Prendre / importer une photo
+                <input id="draft-photo-input" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleDraftPhoto(event)" />
+              </label>
+            </div>
+            <div id="draft-photo-preview-wrap" style="display:none;">
+              <img id="draft-photo-preview" alt="Aperçu du brouillon" style="max-width:100%; max-height:260px; border-radius:10px; border:1px solid var(--border); display:block;" />
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;">
+                <span id="draft-photo-name" style="font-size:12px; color:var(--muted-ink);"></span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearDraftPhoto()">Retirer la photo</button>
+              </div>
+            </div>
+          </div>
+
+          <label style="font-size:13px; font-weight:600;">Lignes de ton brouillon (à vérifier ou compléter) :
             <textarea id="draft-input" rows="4">f'(x) = 3x^2 - 6x
 f'(x) = 3x(x - 2)
 f'(x) > 0 sur ]0 ; 2[</textarea>
           </label>
           <button class="btn btn-primary" onclick="analyzeDraft()">Analyser mon brouillon</button>
           <div id="draft-output" style="background:var(--muted); border-radius:14px; padding:16px; font-size:14px;">
-            Prêt pour l’analyse : clique sur « Analyser mon brouillon » pour voir les lignes vérifiées, l’estimation de points et un exercice jumeau.
+            Prêt pour l’analyse : ajoute une photo ou vérifie tes lignes, puis clique sur « Analyser mon brouillon ».
           </div>
         </div>
       </div>
@@ -1021,12 +1041,40 @@ f'(x) > 0 sur ]0 ; 2[</textarea>
       renderMath();
     }
 
+    let attachedDraftPhoto = null;
+
+    function handleDraftPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        attachedDraftPhoto = { name: file.name, sizeKb: Math.round(file.size / 1024) };
+        document.getElementById("draft-photo-preview").src = ev.target.result;
+        document.getElementById("draft-photo-name").textContent = `${file.name} (${attachedDraftPhoto.sizeKb} Ko)`;
+        document.getElementById("draft-photo-preview-wrap").style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearDraftPhoto() {
+      attachedDraftPhoto = null;
+      const input = document.getElementById("draft-photo-input");
+      if (input) input.value = "";
+      document.getElementById("draft-photo-preview").src = "";
+      document.getElementById("draft-photo-preview-wrap").style.display = "none";
+    }
+
     function analyzeDraft() {
       const txt = document.getElementById("draft-input").value.trim();
+      const lineCount = txt ? txt.split(/\r?\n/).filter(Boolean).length : 0;
+      const photoNote = attachedDraftPhoto
+        ? `<div style="margin-bottom:6px; color:var(--primary);"><strong>Photo jointe :</strong> ${attachedDraftPhoto.name} (aperçu conservé pour le diagnostic).</div>`
+        : "";
       document.getElementById("draft-output").innerHTML = `
-        <div><strong>Lignes analysées :</strong> ${txt.split("\n").filter(Boolean).length} ligne(s).</div>
+        ${photoNote}
+        <div><strong>Lignes analysées :</strong> ${lineCount} ligne(s).</div>
         <div style="margin-top:6px;"><strong>Points estimés :</strong> <strong>2,5 / 5</strong>.</div>
-        <div style="margin-top:6px;"><strong>Exercice jumeau :</strong> Étudier le signe de \\(g(x) = -2x(x + 1)\\) sur \\(\\mathbb{R}\\).</div>
+        <div style="margin-top:6px;"><strong>Exercice jumeau :</strong> Étudier le signe de \(g(x) = -2x(x + 1)\) sur \(\mathbb{R}\).</div>
       `;
       renderMath();
     }
