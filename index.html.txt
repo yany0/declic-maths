@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Déclic — Les maths du collège au Bac</title>
+  <meta name="description" content="Cours, annales Brevet et Bac, tuteur IA pas à pas et cours particuliers en ligne." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Instrument+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --card: #ffffff;
+      --muted: #f2efe7;
+      --ink: #171b26;
+      --muted-ink: #555d73;
+      --primary: #2541b2;
+      --primary-ink: #ffffff;
+      --secondary: #e8edfc;
+      --pen: #d9483b;
+      --accent: #f8e57c;
+      --success: #15803d;
+      --border: #e2ddd0;
+      --max-content: 1160px;
+      --max-reading: 760px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+
+    .paper-grid {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(37, 65, 178, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 65, 178, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .margin-line { position: relative; }
+    .margin-line::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34px;
+      width: 2px;
+      background: rgba(217, 72, 59, 0.35);
+    }
+
+    .highlight {
+      background: linear-gradient(180deg, transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%);
+      padding: 0 4px;
+    }
+
+    .container { max-width: var(--max-content); margin: 0 auto; padding: 0 18px; }
+    .reading-container { max-width: var(--max-reading); margin: 0 auto; padding: 0 18px; }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 248, 243, 0.88);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-badge {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 3px 3px 0 var(--pen);
+    }
+    .nav-links { display: none; align-items: center; gap: 4px; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted-ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--secondary); color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-secondary { background: var(--secondary); color: var(--ink); }
+    .btn-outline { background: var(--card); color: var(--ink); border-color: var(--border); }
+    .btn-sm { padding: 7px 13px; font-size: 13px; border-radius: 10px; }
+
+    .hero { border-bottom: 1px solid var(--border); padding: 48px 0 64px; }
+    .hero-grid { display: grid; gap: 40px; align-items: center; }
+    @media (min-width: 768px) { .hero-grid { grid-template-columns: 1.1fr 1fr; padding: 24px 0; } }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+    }
+    .badge-secondary { background: var(--secondary); color: var(--ink); }
+    .badge-pen { background: var(--pen); color: #fff; }
+
+    .draft-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 20px 20px 48px;
+      box-shadow: 0 20px 45px -25px rgba(37, 65, 178, 0.35);
+      transform: rotate(1deg);
+    }
+    .tutor-bubble {
+      margin: -18px 0 0 24px;
+      transform: rotate(-2deg);
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(23, 27, 38, 0.18);
+    }
+
+    .grid-5 {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-top: 24px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+    }
+    .chapters-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-top: 20px;
+      list-style: none;
+      padding: 0;
+    }
+    .progress-track {
+      height: 8px;
+      background: rgba(37, 65, 178, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    .pricing-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 28px;
+    }
+    .pricing-featured {
+      border-color: var(--primary);
+      box-shadow: 6px 6px 0 var(--primary);
+      position: relative;
+    }
+
+    .view-panel { display: none; padding: 36px 0 90px; }
+    .view-panel.active { display: block; }
+
+    .mobile-nav {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (min-width: 768px) { .mobile-nav { display: none; } }
+    .mobile-nav button {
+      border: 0;
+      background: transparent;
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-ink);
+      cursor: pointer;
+    }
+    .mobile-nav button.active { color: var(--primary); }
+
+    textarea, input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    summary { font-weight: 600; cursor: pointer; list-style: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" onclick="switchView('home'); return false;">
+        <span class="brand-badge">√</span>
+        <span class="font-display" style="font-weight:900; font-size:20px;">Déclic</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <button class="nav-btn active" data-nav="home" onclick="switchView('home')">Réviser</button>
+        <button class="nav-btn" data-nav="tutor" onclick="switchView('tutor')">Tuteur IA</button>
+        <button class="nav-btn" data-nav="correction" onclick="switchView('correction')">Correction</button>
+        <button class="nav-btn" data-nav="booking" onclick="switchView('booking')">Cours en ligne</button>
+      </nav>
+      <button class="btn btn-primary btn-sm" onclick="switchView('booking')">Réserver un cours</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div id="view-home" class="view-panel active">
+      <section class="hero paper-grid">
+        <div class="container hero-grid">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+              <span class="badge badge-secondary">De la 6e à la Terminale</span>
+              <span class="badge badge-pen">Priorité Brevet &amp; Bac</span>
+            </div>
+            <h1 class="font-display" style="font-size:clamp(2.5rem, 5vw, 4rem); line-height:1.04; font-weight:900; margin:0;">
+              Déclic
+              <span style="display:block; font-size:clamp(1.5rem, 3vw, 2.3rem); font-weight:700; color:var(--muted-ink); margin-top:8px;">
+                Les maths du collège au Bac, <span class="highlight" style="color:var(--ink);">pas à pas.</span>
+              </span>
+            </h1>
+            <p style="color:var(--muted-ink); font-size:17px; max-width:540px; margin-top:20px;">
+              Des fiches claires, des annales corrigées avec barème, un tuteur IA qui te guide sans te donner la réponse… et un vrai prof en visio quand ça bloque vraiment.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;">
+              <button class="btn btn-primary" onclick="switchView('tutor')">Essayer le tuteur IA</button>
+              <button class="btn btn-outline" onclick="switchView('correction')">Faire corriger un brouillon</button>
+            </div>
+            <p style="color:var(--muted-ink); font-size:13px; margin-top:14px;">Gratuit pour commencer · sans carte bancaire</p>
+          </div>
+
+          <div>
+            <div class="draft-card margin-line">
+              <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted-ink);">Brouillon · Terminale</div>
+              <ol class="font-hand" style="font-size:26px; padding-left:18px; margin:12px 0;">
+                <li>\(f'(x) = 3x^2 - 6x\) <span style="color:var(--success);">✓</span></li>
+                <li>\(f'(x) = 3x(x - 2)\) <span style="color:var(--success);">✓</span></li>
+                <li style="color:var(--pen); text-decoration:wavy underline;">\(f'(x) &gt; 0\) sur \(]0\,;2[\) — signe ?</li>
+              </ol>
+              <div style="display:flex; justify-content:space-between; align-items:center; background:var(--muted); padding:8px 12px; border-radius:10px; font-size:13px;">
+                <span style="color:var(--muted-ink);">Points estimés</span>
+                <strong class="font-display" style="font-size:18px;">2,5 / 5</strong>
+              </div>
+            </div>
+            <div class="tutor-bubble">
+              <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; opacity:0.85;">✦ Tuteur Déclic</div>
+              <p style="margin:6px 0 0; font-size:14px;">Teste une valeur entre 0 et 2, par exemple \(x = 1\). Que vaut \(f'(1)\) ? Qu’est-ce que ça te dit sur le signe ?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="programme" class="paper-grid" style="border-bottom:1px solid var(--border); padding:56px 0;">
+        <div class="container">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+            <div>
+              <div class="font-hand" style="font-size:24px; color:var(--pen);">Choisis ta classe</div>
+              <h2 class="font-display" style="font-size:clamp(1.75rem, 3vw, 2.4rem); margin:4px 0 0;">Le programme, chapitre par chapitre</h2>
+            </div>
+            <span id="exam-badge" class="badge badge-pen">Classe d’examen : Brevet</span>
+          </div>
+
+          <div id="level-tabs" class="tabs" role="tablist" aria-label="Niveau"></div>
+          <ul id="chapters-list" class="chapters-grid"></ul>
+          <div id="chapter-workspace" class="card" style="margin-top:28px; display:none;"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-tutor" class="view-panel">
+      <div class="reading-container">
+        <div class="font-hand" style="font-size:24px; color:var(--pen);">Méthode guidée</div>
+        <h1 class="font-display" style="font-size:32px; margin:4px 0 16px;">Tuteur IA Déclic</h1>
+        <div class="card" style="display:grid; gap:14px;">
+          <label style="font-size:13px; font-weight:600;">Ton énoncé ou ta question de maths :
+            <textarea id="tutor-input" rows="3" placeholder="Ex. : Résoudre 3x - 5 = 10..."></textarea>
+          </label>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-primary" onclick="askTutor(false)">Poser ma question</button>
+            <button class="btn btn-secondary" onclick="askTutor(true)">Explication simple</button>
+          </div>
+          <div id="tutor-output" style="background:var(--muted); border-radius:14px; padding:16px; font-size:14px;">
+            <strong>Indice de départ :</strong> Identifie d’abord ce que tu cherches et quelle règle du cours s’applique à la première ligne.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-correction" class="view-panel">
+      <div class="reading-container">
+        <div class="font-hand" style="font-size:24px; color:var(--pen);">Diagnostic étape par étape</div>
+        <h1 class="font-display" style="font-size:32px; margin:4px 0 16px;">Correction de brouillon</h1>
+        <div class="card" style="display:grid; gap:14px;">
+          <label style="font-size:13px; font-weight:600;">Recopie les lignes de ton brouillon :
+            <textarea id="draft-input" rows="4">f'(x) = 3x^2 - 6x
+f'(x) = 3x(x - 2)
+f'(x) > 0 sur ]0 ; 2[</textarea>
+          </label>
+          <button class="btn btn-primary" onclick="analyzeDraft()">Analyser mon brouillon</button>
+          <div id="draft-output" style="background:var(--muted); border-radius:14px; padding:16px; font-size:14px;">
+            Prêt pour l’analyse.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-booking" class="view-panel">
+      <div class="reading-container">
+        <div class="font-hand" style="font-size:24px; color:var(--pen);">Visio avec un professeur</div>
+        <h1 class="font-display" style="font-size:32px; margin:4px 0 16px;">Réserver un cours en ligne</h1>
+        <form id="booking-form" class="card" style="display:grid; gap:14px;" onsubmit="submitBooking(event)">
+          <label style="font-size:13px; font-weight:600;">Niveau
+            <select id="booking-level">
+              <option>6e</option><option>5e</option><option>4e</option>
+              <option selected>3e (Brevet)</option><option>Seconde</option>
+              <option>Première spé</option><option>Terminale spé</option>
+            </select>
+          </label>
+          <label style="font-size:13px; font-weight:600;">Chapitre ou point de blocage
+            <input id="booking-chapter" type="text" value="Équations et inéquations" required />
+          </label>
+          <label style="font-size:13px; font-weight:600;">Prénom ou e-mail de contact
+            <input id="booking-contact" type="text" placeholder="Ex. : eleve@exemple.fr" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Envoyer la demande avec résumé</button>
+          <div id="booking-confirmation" style="font-size:14px; color:var(--success); font-weight:600;"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button class="active" data-nav="home" onclick="switchView('home')">Réviser</button>
+    <button data-nav="tutor" onclick="switchView('tutor')">Tuteur IA</button>
+    <button data-nav="correction" onclick="switchView('correction')">Correction</button>
+    <button data-nav="booking" onclick="switchView('booking')">Cours en ligne</button>
+  </nav>
+
+  <script>
+    const LEVELS = [
+      { id: "6e", label: "6e", exam: null },
+      { id: "5e", label: "5e", exam: null },
+      { id: "4e", label: "4e", exam: null },
+      { id: "3e", label: "3e", exam: "Brevet" },
+      { id: "2de", label: "Seconde", exam: null },
+      { id: "1re", label: "Première spé", exam: "Bac" },
+      { id: "tle", label: "Terminale spé", exam: "Bac" }
+    ];
+
+    const CHAPTERS = {
+      "3e": [
+        {
+          id: "equations",
+          title: "Équations et inéquations",
+          sheets: 3, exercises: 32, annals: 14, baseProgress: 45,
+          summary: "Résoudre une équation produit nul \\(A(x)B(x)=0\\) et encadrer avec attention aux signes négatifs.",
+          sampleExercise: "Résoudre \\((2x - 6)(x + 4) = 0\\)."
+        }
+      ],
+      "tle": [
+        {
+          id: "derivation-tle",
+          title: "Dérivation et variations",
+          sheets: 4, exercises: 36, annals: 18, baseProgress: 50,
+          summary: "Étudier le signe de \\(f'(x)\\) pour en déduire les variations de \\(f\\).",
+          sampleExercise: "Soit \\(f(x) = x^3 - 3x^2 + 1\\). Déterminer \\(f'(x)\\)."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "declic_progress_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"level":"3e","done":{}}');
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active", btn.dataset.nav === view));
+      renderMath();
+    }
+
+    function selectLevel(levelId) { state.level = levelId; saveState(); renderProgram(); }
+    function toggleChapterDone(chId) { state.done[chId] = !state.done[chId]; saveState(); renderProgram(); }
+
+    function openChapter(chId) {
+      const list = CHAPTERS[state.level] || CHAPTERS["3e"];
+      const ch = list.find(c => c.id === chId) || list[0];
+      const box = document.getElementById("chapter-workspace");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <h3 class="font-display" style="margin:0; font-size:22px;">${ch.title}</h3>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('chapter-workspace').style.display='none'">Fermer</button>
+        </div>
+        <p style="color:var(--muted-ink); margin-top:10px;">${ch.summary}</p>
+        <div style="background:var(--muted); padding:14px; border-radius:12px; margin-top:12px;">
+          <strong>Exercice :</strong> ${ch.sampleExercise}
+        </div>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button class="btn btn-primary btn-sm" onclick="toggleChapterDone('${ch.id}')">
+            ${state.done[ch.id] ? "✓ Marqué comme révisé (+25 %)" : "Marquer comme révisé (+25 %)"}
+          </button>
+        </div>
+      `;
+      renderMath();
+    }
+
+    function renderProgram() {
+      const current = LEVELS.find(l => l.id === state.level) || LEVELS[3];
+      document.getElementById("exam-badge").textContent = current.exam ? `Classe d’examen : ${current.exam}` : `Niveau : ${current.label}`;
+      document.getElementById("level-tabs").innerHTML = LEVELS.map(lvl => `
+        <button role="tab" aria-selected="${lvl.id === state.level}" class="tab-btn ${lvl.id === state.level ? "active" : ""}" onclick="selectLevel('${lvl.id}')">
+          ${lvl.label}${lvl.exam ? ` <span style="font-size:11px; opacity:0.85;">· ${lvl.exam}</span>` : ""}
+        </button>
+      `).join("");
+
+      const chapters = CHAPTERS[state.level] || CHAPTERS["3e"];
+      document.getElementById("chapters-list").innerHTML = chapters.map(ch => {
+        const pct = Math.min(100, ch.baseProgress + (state.done[ch.id] ? 25 : 0));
+        return `
+          <li class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 class="font-display" style="margin:0; font-size:18px;">${ch.title}</h3>
+              <p style="color:var(--muted-ink); font-size:13px; margin:8px 0 0; display:flex; gap:10px;">
+                <span>${ch.sheets} fiches</span><span>${ch.exercises} exercices</span>
+                <span style="color:var(--pen); font-weight:600;">${ch.annals} sujets d’annales</span>
+              </p>
+              <div style="display:flex; align-items:center; gap:10px; margin-top:14px;">
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+                <span style="font-size:12px; font-weight:700;">${pct} %</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:18px;">
+              <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="openChapter('${ch.id}')">Ouvrir la fiche</button>
+              <button class="btn btn-outline btn-sm" onclick="switchView('tutor')">Tuteur IA</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+      renderMath();
+    }
+
+    function askTutor(simpleMode) {
+      const q = document.getElementById("tutor-input").value.trim();
+      document.getElementById("tutor-output").innerHTML = simpleMode
+        ? `<strong>Explication simple :</strong> Repère l’opération principale dans <em>« ${q || "ton expression"} »</em> et teste une valeur simple.`
+        : `<strong>Question guidée :</strong> Pour <em>« ${q || "ton exercice"} »</em>, quelle est la première étape à écrire ?`;
+      renderMath();
+    }
+
+    function analyzeDraft() {
+      const txt = document.getElementById("draft-input").value.trim();
+      document.getElementById("draft-output").innerHTML = `
+        <div><strong>Lignes analysées :</strong> ${txt.split("\n").filter(Boolean).length} ligne(s).</div>
+        <div style="margin-top:6px;"><strong>Points estimés :</strong> <strong>2,5 / 5</strong>.</div>
+        <div style="margin-top:6px;"><strong>Exercice jumeau :</strong> Étudier le signe de \\(g(x) = -2x(x + 1)\\).</div>
+      `;
+      renderMath();
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById("booking-confirmation").textContent = "Demande enregistrée avec le résumé de révision.";
+    }
+
+    renderProgram();
+  </script>
+</body>
+</html>
